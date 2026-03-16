@@ -1,0 +1,64 @@
+Name                : Siva V
+Start Date          : 23-12-2025
+End Date            : 08-01-2026
+
+Description:
+        --> Implement a minimalistic shell, mini-shell(msh) as part of the Linux Internal module.
+
+Objective:
+        --> The objective is to understand and use the system calls w.r.t process creation, signal handling, process synchronization, exit status, text parsing etc..
+
+Requirement details:
+1.Shell Prompt
+        --> Default prompt displayed as msh>
+        --> Prompt can be customized using environment variable:
+        PS1=NEW_PROMPT
+        --> Whitespace around = is not allowed and treated as a normal command
+
+2 Command Execution
+        --> Accepts user commands from standard input
+        --> External commands executed using fork() and exec()
+        --> Parent process waits for foreground child execution
+        --> Empty command redisplays the prompt
+
+3 Special Shell Variables
+        ->  echo $? → Displays exit status of last executed command
+        ->  echo $$ → Displays PID of msh
+        ->  echo $SHELL → Displays absolute path of msh executable
+
+4 Signal Handling
+        ->  Ctrl + C (SIGINT):
+        --> Terminates the foreground process
+        --> If no foreground process exists, prompt is redisplayed
+
+        ->  Ctrl + Z (SIGTSTP):
+        --> Stops the foreground process
+        --> Displays PID of stopped process
+
+5 Built-in Commands
+        1. exit → Terminates msh
+        2. cd → Changes the current working directory
+        3. pwd → Displays present working directory
+
+6 Background Process and Job Control
+        --> Commands can be executed in background using &
+        Example: sleep 10 &
+        Supports multiple background processes
+
+        Job control commands:
+        1. jobs → Displays all background processes
+        2. bg → Resumes a stopped process in background
+        3. fg → Brings a background process to foreground
+
+        --> Uses SIGCHLD handler to clean up terminated background processes
+        --> Displays exit status when background process completes
+
+7 Pipe Functionality
+        --> Supports single and multiple pipes
+        --> Dynamically creates pipes and child processes
+        --> Enables inter-process communication
+
+    Examples:
+        ls | wc
+        ls -l /dev | grep tty | wc -l
+
